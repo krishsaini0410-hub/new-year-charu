@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year Charu 🤗</title>
+
+  <!-- Tailwind CSS for clean responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Poppins for clean cute text, Dancing Script (700) for readable sparkling cursive -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base Reset & Smooth Fonts */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Fullscreen Page Container System */
+    .page {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Smooth Exit & Enter Animations for Page 1 -> Page 2 */
+    .page-exit-left {
+      opacity: 0 !important;
+      transform: scale(0.92) translateY(-18px);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .page-enter-init {
+      opacity: 0;
+      transform: scale(1.04) translateY(22px);
+    }
+
+    /* Staggered reveal for Page 2 Polaroid & Text */
+    .page2-photo-col,
+    .page2-text-col {
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #page2.stagger-init .page2-photo-col {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.95);
+    }
+
+    #page2.stagger-init .page2-text-col {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    /* ==============================
+       PAGE 1: Light Pink & Purple
+    ============================== */
+    #page1 {
+      background: linear-gradient(135deg, #ffd6e8 0%, #f5d0fe 45%, #e0c3fc 100%);
+    }
+
+    .page1-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 50px rgba(186, 104, 200, 0.22);
+    }
+
+    /* Floating Background Elements (Hearts / Sparkles / Stars) */
+    .floating-item {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.15) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==============================
+       PAGE 2: Light Blue & Yellow
+    ============================== */
+    #page2 {
+      background: linear-gradient(135deg, #cfefff 0%, #e6f7ff 45%, #fff5cc 100%);
+    }
+
+    .page2-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(100, 181, 246, 0.22);
+    }
+
+    /* Cute Polaroid-style Frame for the Photo */
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 12px 12px 32px 12px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: rotate(-2deg);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* ==============================
+       Cute Buttons & Runaway Logic
+    ============================== */
+    .btn-primary-pink {
+      background: linear-gradient(135deg, #ff7eb3 0%, #b967ff 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(185, 103, 255, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-pink:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(185, 103, 255, 0.5);
+    }
+
+    .btn-primary-blue {
+      background: linear-gradient(135deg, #38bdf8 0%, #f59e0b 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-blue:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-runaway {
+      background: rgba(255, 255, 255, 0.9);
+      color: #6b7280;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      touch-action: none;
+      z-index: 9999;
+    }
+
+    /* ==============================
+       PAGE 3: Magical New Year Reveal
+    ============================== */
+    #page3 {
+      background: radial-gradient(circle at 20% 25%, #3b1d5e 0%, transparent 45%),
+                  radial-gradient(circle at 80% 75%, #5e2447 0%, transparent 45%),
+                  radial-gradient(circle at 50% 50%, #2a1847 0%, #0f0820 100%);
+    }
+
+    /* Split Curtain Reveal Overlay */
+    #split-reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: none;
+    }
+
+    #split-reveal-overlay.active {
+      display: block;
+    }
+
+    .curtain-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(135deg, #cfefff 0%, #fff5cc 100%);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 61;
+    }
+
+    .curtain-left {
+      left: 0;
+      transform: translateX(0);
+    }
+
+    .curtain-right {
+      right: 0;
+      transform: translateX(0);
+    }
+
+    #split-reveal-overlay.open .curtain-left {
+      transform: translateX(-105%);
+    }
+
+    #split-reveal-overlay.open .curtain-right {
+      transform: translateX(105%);
+    }
+
+    /* Glowing Sparkling Vertical Lines Splitting Outward */
+    .sparkle-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        #fff7d1 15%,
+        #ffd700 40%,
+        #ffffff 50%,
+        #ff99cc 65%,
+        #ffd700 85%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 18px 4px rgba(255, 215, 0, 0.95),
+        0 0 38px 10px rgba(255, 182, 193, 0.75),
+        0 0 65px 18px rgba(255, 255, 255, 0.55);
+      z-index: 62;
+      opacity: 0;
+      transition: left 1.6s cubic-bezier(0.77, 0, 0.175, 1),
+                  opacity 0.5s ease;
+    }
+
+    #sparkle-line-left {
+      left: calc(50% - 2.5px);
+    }
+
+    #sparkle-line-right {
+      left: calc(50% - 2.5px);
+    }
+
+    #split-reveal-overlay.line-glow .sparkle-line {
+      opacity: 1;
+    }
+
+    #split-reveal-overlay.open #sparkle-line-left {
+      left: -20px;
+      opacity: 0.4;
+    }
+
+    #split-reveal-overlay.open #sparkle-line-right {
+      left: calc(100% + 20px);
+      opacity: 0.4;
+    }
+
+    /* Gorgeous Cursive Shimmering Text */
+    .cursive-title {
+      font-family: 'Dancing Script', 'Pacifico', 'Brush Script MT', cursive !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em;
+      position: relative;
+      padding: 0 16px;
+      line-height: 1.35;
+    }
+
+    @keyframes shimmerText {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes twinkleSparkle {
+      0%, 100% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1) rotate(45deg);
+        opacity: 1;
+      }
+    }
+
+    /* Smooth slow reveal with individual shimmering & sparkling letters */
+    .letter-span {
+      display: inline-block;
+      position: relative;
+      font-family: 'Dancing Script', 'Pacifico', 'Brush Script MT', cursive !important;
+      font-weight: 700 !important;
+      opacity: 0;
+      transform: translateY(20px) scale(0.8);
+      background: linear-gradient(
+        90deg,
+        #ffe082 0%,
+        #ffb3d9 25%,
+        #ffffff 50%,
+        #ffd54f 75%,
+        #ff9ecb 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(255, 200, 120, 0.7))
+              drop-shadow(0 0 24px rgba(255, 128, 191, 0.55));
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: shimmerText 3.5s linear infinite;
+    }
+
+    .letter-span.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Twinkling 4-point sparkle star sitting on selected letters */
+    .letter-sparkle {
+      position: absolute;
+      top: -0.15em;
+      right: -0.18em;
+      font-size: 0.28em;
+      color: #fffde7;
+      text-shadow: 0 0 8px #ffd54f, 0 0 16px #ff80ab;
+      pointer-events: none;
+      opacity: 0;
+      animation: twinkleSparkle 2.2s ease-in-out infinite;
+    }
+
+    /* Glowing Button on Page 3 */
+    .btn-magic {
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 45%, #ff7eb3 100%);
+      color: #2b1038;
+      font-weight: 700;
+      box-shadow: 0 0 28px rgba(255, 190, 130, 0.55), 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 1s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .btn-magic.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .btn-magic:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 38px rgba(255, 210, 140, 0.8), 0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Canvas for twinkling stars, bokeh & sparkles on Page 3 */
+    #magic-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==============================
+       PAGE 4: Placeholder Theme
+    ============================== */
+    #page4 {
+      background: radial-gradient(circle at 20% 20%, #831843 0%, transparent 48%),
+                  radial-gradient(circle at 80% 80%, #581c87 0%, transparent 48%),
+                  linear-gradient(135deg, #2d103a 0%, #6b1d4e 50%, #be185d 100%);
+    }
+
+    .page4-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Glowing Pulsing Press Button */
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(255, 105, 180, 0.65),
+                    0 0 55px rgba(255, 20, 147, 0.35),
+                    0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 38px rgba(255, 150, 200, 0.9),
+                    0 0 75px rgba(255, 20, 147, 0.55),
+                    0 14px 32px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    #btn-press {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff2e88 50%, #a855f7 100%);
+      color: #ffffff;
+      border: 2.5px solid rgba(255, 255, 255, 0.75);
+      animation: pulseGlow 1.6s ease-in-out infinite;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, filter 0.2s ease, opacity 0.5s ease;
+    }
+
+    #btn-press:active {
+      transform: scale(0.9) !important;
+    }
+
+    /* Bouncy micro-pop feedback on each press */
+    @keyframes popBounce {
+      0% { transform: scale(0.88); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .press-pop {
+      animation: popBounce 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Micro-shake & Big Final Screen Shake */
+    @keyframes microShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      50% { transform: translate(3px, -2px); }
+      75% { transform: translate(-2px, -3px); }
+    }
+
+    @keyframes bigScreenShake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-12px, -8px) rotate(-1.5deg); }
+      20% { transform: translate(12px, 6px) rotate(1.5deg); }
+      30% { transform: translate(-10px, 10px) rotate(-1deg); }
+      40% { transform: translate(10px, -10px) rotate(1deg); }
+      50% { transform: translate(-8px, 6px) rotate(-1.2deg); }
+      60% { transform: translate(8px, -6px) rotate(1.2deg); }
+      70% { transform: translate(-6px, 4px) rotate(-0.8deg); }
+      80% { transform: translate(6px, -4px) rotate(0.8deg); }
+      90% { transform: translate(-3px, 2px) rotate(-0.4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .micro-shake {
+      animation: microShake 0.16s ease !important;
+    }
+
+    .screen-shake {
+      animation: bigScreenShake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) !important;
+    }
+
+    /* Kiss Emoji Burst Particles */
+    .kiss-particle {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9999;
+      will-change: transform, opacity;
+      line-height: 1;
+    }
+
+    /* ==============================
+       PAGE 5: Full-Screen Borderless Video
+    ============================== */
+    #page5 {
+      background: #000000;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #surprise-video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      outline: none;
+      display: block;
+      margin: 0;
+      padding: 0;
+      background: #000000;
+    }
+
+    .page5-replay-controls {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      opacity: 0.25;
+      transition: opacity 0.4s ease, transform 0.3s ease;
+    }
+
+    .page5-replay-controls:hover,
+    .page5-replay-controls.ended {
+      opacity: 0.92;
+    }
+
+    /* Small Floating Background Music Button */
+    #music-toggle {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      color: #4a154b;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+    }
+
+    #music-toggle:hover {
+      transform: scale(1.06);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    #music-toggle.playing .music-icon {
+      display: inline-block;
+      animation: spinSlow 3s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music Audio (name your song file 'song.mp3') -->
+  <audio id="bg-music" loop autoplay preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Small Floating Play / Pause Button in Bottom-Left -->
+  <button id="music-toggle" type="button" aria-label="Toggle Background Music">
+    <span class="music-icon">🎵</span>
+    <span id="music-label">Play</span>
+  </button>
+
+  <!-- =========================================================
+       PAGE 1: Light Pink & Purple Theme
+  ========================================================== -->
+  <section id="page1" class="page active px-4 py-6 text-center">
+    <div id="page1-floaters" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <div class="page1-card relative z-10 w-full max-w-md sm:max-w-lg rounded-3xl px-6 py-10 sm:px-10 sm:py-12 flex flex-col items-center">
+      <div class="text-4xl sm:text-5xl mb-5 animate-bounce">🤗</div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-purple-900 leading-snug mb-8">
+        Are you my sundar se piyari se <span class="text-pink-600 font-bold">CHARU</span>🤗
+      </h1>
+
+      <div class="flex items-center justify-center gap-4 sm:gap-6 flex-wrap">
+        <button
+          type="button"
+          onclick="goToPage2()"
+          class="btn-primary-pink px-8 py-3 rounded-full text-lg font-semibold cursor-pointer"
+        >
+          Yes 💖
+        </button>
+        <button
+          id="btn-no"
+          type="button"
+          class="btn-runaway px-8 py-3 rounded-full text-lg font-semibold"
+        >
+          No 🙈
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PAGE 2: Light Blue & Yellow Theme
+  ========================================================== -->
+  <section id="page2" class="page px-4 py-6">
+    <div id="page2-floaters" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <div class="page2-card relative z-10 w-full max-w-4xl rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <!-- Left: Polaroid Photo -->
+      <div class="page2-photo-col flex justify-center">
+        <div class="polaroid-frame w-56 sm:w-64 md:w-72">
+          <img
+            src="WhatsApp Image 2026-12-28 at 12.53.36 AM_2.jpeg"
+            alt="Cute Dog with Rose"
+            class="w-full aspect-[2/3] object-cover object-top rounded-xl"
+            onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='WhatsApp Image 2026-12-28 at 12.53.36 AM.jpeg';}else{this.src='https://placehold.co/400x600/cfefff/1e3a8a?text=Cute+Dog+Photo';}"
+          />
+        </div>
+      </div>
+
+      <!-- Right: Message & Buttons -->
+      <div class="page2-text-col flex flex-col items-center text-center">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-sky-900 leading-relaxed mb-8">
+          Ye lo piyare se chand ke liye phool , Or vo mai bol raha tha😊
+        </h2>
+
+        <div class="flex items-center justify-center gap-4 flex-wrap">
+          <button
+            type="button"
+            onclick="goToPage3()"
+            class="btn-primary-blue px-6 py-3 rounded-full text-base sm:text-lg font-semibold cursor-pointer"
+          >
+            kya bol raha tha
+          </button>
+          <button
+            id="btn-mat-bol"
+            type="button"
+            class="btn-runaway px-6 py-3 rounded-full text-base sm:text-lg font-semibold"
+          >
+            met bol
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SPLIT CURTAIN REVEAL OVERLAY (For Page 3)
+  ========================================================== -->
+  <div id="split-reveal-overlay">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+    <div id="sparkle-line-left" class="sparkle-line"></div>
+    <div id="sparkle-line-right" class="sparkle-line"></div>
+  </div>
+
+
+  <!-- =========================================================
+       PAGE 3: Magical New Year Reveal
+  ========================================================== -->
+  <section id="page3" class="page px-4 py-8 text-center">
+    <canvas id="magic-canvas"></canvas>
+
+    <div class="relative z-10 flex flex-col items-center justify-center max-w-4xl mx-auto">
+      <p
+        id="page3-subtitle"
+        class="text-amber-200/90 text-sm sm:text-base md:text-lg uppercase tracking-[0.28em] font-medium mb-4 transition-opacity duration-1000"
+        style="opacity: 0;"
+      >
+        Welcome 2027 ✨
+      </p>
+
+      <h1
+        id="new-year-text"
+        class="cursive-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl mb-10"
+      ></h1>
+
+      <button
+        id="btn-aage"
+        type="button"
+        onclick="goToPage4()"
+        class="btn-magic px-8 py-3.5 rounded-full text-base sm:text-lg tracking-wide cursor-pointer"
+      >
+        Aage bhi kuch hai🤗
+      </button>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PAGE 4: Rapid Kiss Button Surprise -> Transitions to Page 5
+  ========================================================== -->
+  <section id="page4" class="page px-4 py-6 text-center">
+    <!-- Romantic floating hearts & sparkles -->
+    <div id="page4-floaters" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Pulsing Press Button + Progress Meter -->
+    <div id="page4-press-stage" class="relative z-10 flex flex-col items-center justify-center w-full max-w-md transition-all duration-500">
+      <p class="text-pink-100 text-lg sm:text-xl font-medium mb-6 tracking-wide drop-shadow">
+        Jaldi jaldi press karo! 😘
+      </p>
+
+      <button
+        id="btn-press"
+        type="button"
+        class="w-40 h-40 sm:w-48 sm:h-48 rounded-full flex items-center justify-center text-3xl sm:text-4xl font-bold tracking-wide cursor-pointer mb-8"
+      >
+        Press
+      </button>
+
+      <!-- Sleek Glowing Progress Meter -->
+      <div class="w-full max-w-[260px] sm:max-w-[300px]">
+        <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-pink-200 mb-2 px-1">
+          <span>Kisses loading... 💋</span>
+          <span id="press-count-label">0 / 12</span>
+        </div>
+        <div class="w-full h-3.5 bg-white/20 rounded-full overflow-hidden border border-white/30 shadow-inner">
+          <div
+            id="press-progress-bar"
+            class="h-full w-0 rounded-full transition-all duration-150 ease-out"
+            style="background: linear-gradient(90deg, #ff99cc 0%, #ff2e88 55%, #fde047 100%); box-shadow: 0 0 14px rgba(255, 105, 180, 0.9);"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PAGE 5: Full-Screen Borderless Video
+       - Pure black edge-to-edge viewport
+       - Primary source: cat kiss.mp4 (fallback: video_1.mp4)
+  ========================================================== -->
+  <section id="page5" class="page">
+    <video
+      id="surprise-video"
+      playsinline
+      autoplay
+    >
+      <source src="cat kiss.mp4" type="video/mp4" />
+      <source src="video_1.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Subtle semi-transparent replay controls in bottom corner -->
+    <div id="page5-controls" class="page5-replay-controls">
+      <button
+        type="button"
+        onclick="replayKisses()"
+        class="bg-black/50 hover:bg-black/75 backdrop-blur-sm border border-white/25 text-white px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md transition cursor-pointer"
+      >
+        Replay 😘
+      </button>
+      <button
+        type="button"
+        onclick="goToPage1()"
+        class="bg-black/50 hover:bg-black/75 backdrop-blur-sm border border-white/25 text-white px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md transition cursor-pointer"
+      >
+        Page 1 💖
+      </button>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       JAVASCRIPT: Navigation, Runaway Buttons & Magic Reveal
+  ========================================================== -->
+  <script>
+    /* -----------------------------------------
+       1. Floating Decorative Elements
+    ----------------------------------------- */
+    function populateFloaters(containerId, symbols, count) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (16 + Math.random() * 20) + 'px';
+        el.style.animationDuration = (7 + Math.random() * 9) + 's';
+        el.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    populateFloaters('page1-floaters', ['💖', '💗', '💕', '✨', '🌸', '💜'], 22);
+    populateFloaters('page2-floaters', ['✨', '⭐', '🌟', '💛', '🩵', '🌼'], 20);
+    populateFloaters('page4-floaters', ['😘', '💋', '💖', '💕', '✨', '💗'], 20);
+    /* -----------------------------------------
+       2. Runaway Unclickable Buttons (Desktop + Mobile)
+       Both Page 1 ('No') and Page 2 ('met bol') share
+       the exact same short-distance playful hop logic.
+    ----------------------------------------- */
+    function makeButtonRunaway(btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+
+      const moveButton = (e) => {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        // Measure button size and current position
+        const rect = btn.getBoundingClientRect();
+        const btnWidth = btn.offsetWidth || rect.width;
+        const btnHeight = btn.offsetHeight || rect.height;
+
+        if (btn.style.position !== 'fixed') {
+          btn.style.position = 'fixed';
+          btn.style.left = rect.left + 'px';
+          btn.style.top = rect.top + 'px';
+          btn.style.margin = '0';
+          btn.style.zIndex = '9999';
+        }
+
+        const currentLeft = parseFloat(btn.style.left) || rect.left;
+        const currentTop = parseFloat(btn.style.top) || rect.top;
+
+        // Comfortable safe margin from all viewport edges
+        const margin = 32;
+        const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
+
+        // Hop only a short, playful distance (50px to 110px) in a random direction
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 50 + Math.random() * 60;
+
+        let nextX = currentLeft + Math.cos(angle) * distance;
+        let nextY = currentTop + Math.sin(angle) * distance;
+
+        // If the hop hits a screen edge, bounce back inward slightly
+        if (nextX < margin || nextX > maxX) {
+          nextX = currentLeft - Math.cos(angle) * distance;
+        }
+        if (nextY < margin || nextY > maxY) {
+          nextY = currentTop - Math.sin(angle) * distance;
+        }
+
+        // Strictly clamp inside the safe viewport zone
+        const safeX = Math.max(margin, Math.min(nextX, maxX));
+        const safeY = Math.max(margin, Math.min(nextY, maxY));
+
+        btn.style.left = `${safeX}px`;
+        btn.style.top = `${safeY}px`;
+        btn.style.transform = `rotate(${(Math.random() - 0.5) * 14}deg)`;
+      };
+
+      // Works for mouse hover, click, AND mobile touch without scrolling!
+      btn.addEventListener('mouseenter', moveButton);
+      btn.addEventListener('mouseover', moveButton);
+      btn.addEventListener('mousedown', moveButton);
+      btn.addEventListener('click', moveButton);
+      btn.addEventListener('touchstart', moveButton, { passive: false });
+    }
+
+    // Apply identically to both Page 1 'No' and Page 2 'met bol'
+    makeButtonRunaway('btn-no');
+    makeButtonRunaway('btn-mat-bol');
+
+    function resetRunawayButton(btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.style.position = '';
+      btn.style.left = '';
+      btn.style.top = '';
+      btn.style.margin = '';
+      btn.style.zIndex = '';
+      btn.style.transform = '';
+    }
+
+    /* -----------------------------------------
+       3. Page Navigation
+    ----------------------------------------- */
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active', 'page-exit-left', 'page-enter-init', 'stagger-init');
+      });
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+    }
+
+    function goToPage1() {
+      stopMagicCanvas();
+      resetRunawayButton('btn-no');
+      showPage('page1');
+    }
+
+    function goToPage2() {
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      resetRunawayButton('btn-mat-bol');
+
+      // Step 1: Gracefully fade & scale out Page 1 with a soft dreamy blur
+      page1.classList.add('page-exit-left');
+
+      setTimeout(() => {
+        page1.classList.remove('active', 'page-exit-left');
+
+        // Step 2: Prepare Page 2 with subtle staggered entrance
+        page2.classList.add('page-enter-init', 'stagger-init', 'active');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            page2.classList.remove('page-enter-init');
+            // Step 3: Reveal Polaroid photo, then text/buttons smoothly
+            setTimeout(() => {
+              page2.classList.remove('stagger-init');
+            }, 140);
+          });
+        });
+      }, 520);
+    }
+
+    function goToPage4() {
+      stopMagicCanvas();
+      resetPage4State();
+      showPage('page4');
+    }
+
+    /* -----------------------------------------
+       4. Special Vertical Sparkling Split Reveal -> Page 3
+    ----------------------------------------- */
+    function goToPage3() {
+      const overlay = document.getElementById('split-reveal-overlay');
+      const subtitle = document.getElementById('page3-subtitle');
+      const btnAage = document.getElementById('btn-aage');
+
+      // Reset Page 3 elements
+      subtitle.style.opacity = '0';
+      btnAage.classList.remove('show');
+      prepareNewYearText();
+
+      // Step 1: Close curtains instantly over screen
+      overlay.classList.remove('open', 'line-glow');
+      overlay.classList.add('active');
+
+      // Switch underlying page to Page 3
+      showPage('page3');
+      startMagicCanvas();
+
+      // Step 2: Light up the glowing sparkling vertical line right in the middle
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          overlay.classList.add('line-glow');
+        }, 120);
+
+        // Step 3: Split the vertical sparkling line outward to both edges!
+        setTimeout(() => {
+          overlay.classList.add('open');
+        }, 650);
+
+        // Step 4: Hide overlay & start slow cursive text reveal
+        setTimeout(() => {
+          overlay.classList.remove('active', 'open', 'line-glow');
+          revealNewYearText();
+        }, 2100);
+      });
+    }
+
+    function replayMagic() {
+      goToPage3();
+    }
+
+    /* -----------------------------------------
+       5. Slow Sparkling Cursive Text Reveal
+    ----------------------------------------- */
+    const newYearPhrase = 'Happy New Year Cutiee';
+
+    function prepareNewYearText() {
+      const titleEl = document.getElementById('new-year-text');
+      titleEl.innerHTML = '';
+
+      // Split into words so words don't break awkwardly on mobile
+      const words = newYearPhrase.split(' ');
+      let globalLetterIdx = 0;
+
+      words.forEach((word, wIndex) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.style.display = 'inline-block';
+        wordSpan.style.whiteSpace = 'nowrap';
+        wordSpan.style.margin = '0 0.16em';
+
+        for (const char of word) {
+          const span = document.createElement('span');
+          span.className = 'letter-span';
+          span.textContent = char;
+          span.style.animationDelay = `${(globalLetterIdx * 0.15).toFixed(2)}s`;
+
+          // Add twinkling sparkle stars around select letters
+          if (globalLetterIdx % 2 === 0 || char === 'Y' || char === 'E') {
+            const star = document.createElement('span');
+            star.className = 'letter-sparkle';
+            star.textContent = '✦';
+            star.style.animationDelay = `${(Math.random() * 2).toFixed(2)}s`;
+            star.style.top = `${(-0.18 + Math.random() * 0.35).toFixed(2)}em`;
+            star.style.right = `${(-0.2 + Math.random() * 0.25).toFixed(2)}em`;
+            span.appendChild(star);
+          }
+
+          wordSpan.appendChild(span);
+          globalLetterIdx++;
+        }
+
+        titleEl.appendChild(wordSpan);
+        if (wIndex === 1) {
+          // Gentle line break nicely on smaller screens if needed
+          const br = document.createElement('br');
+          br.className = 'sm:hidden';
+          titleEl.appendChild(br);
+        }
+      });
+    }
+
+    function revealNewYearText() {
+      const subtitle = document.getElementById('page3-subtitle');
+      subtitle.style.opacity = '1';
+
+      const letters = document.querySelectorAll('#new-year-text .letter-span');
+      letters.forEach((letter, idx) => {
+        setTimeout(() => {
+          letter.classList.add('show');
+        }, idx * 105);
+      });
+
+      // Fade in the bottom button gracefully after text finishes appearing
+      const totalDelay = letters.length * 105 + 650;
+      setTimeout(() => {
+        document.getElementById('btn-aage').classList.add('show');
+      }, totalDelay);
+    }
+
+    /* -----------------------------------------
+       6. Page 3 Twinkling Stars, Bokeh & Sparkles Canvas
+    ----------------------------------------- */
+    let canvasAnimId = null;
+    const canvas = document.getElementById('magic-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let stars = [];
+    let sparkles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      if (!canvas) return;
+      resizeCanvas();
+      stars = [];
+      sparkles = [];
+
+      // Twinkling night sky stars
+      for (let i = 0; i < 95; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.6 + Math.random() * 2.1,
+          alpha: Math.random(),
+          speed: 0.008 + Math.random() * 0.02,
+          dir: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+
+      // Warm golden & pink drifting bokeh sparkles
+      const colors = ['#ffe082', '#ffb3d9', '#ffffff', '#f8bbd0', '#ffd54f'];
+      for (let i = 0; i < 42; i++) {
+        sparkles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.25 - Math.random() * 0.55,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.25 + Math.random() * 0.55
+        });
+      }
+    }
+
+    function drawMagic() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw stars
+      for (const s of stars) {
+        s.alpha += s.speed * s.dir;
+        if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 248, 225, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      // Draw glowing drifting sparkles
+      for (const p of sparkles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      canvasAnimId = requestAnimationFrame(drawMagic);
+    }
+
+    function startMagicCanvas() {
+      stopMagicCanvas();
+      initParticles();
+      drawMagic();
+    }
+
+    function stopMagicCanvas() {
+      if (canvasAnimId) {
+        cancelAnimationFrame(canvasAnimId);
+        canvasAnimId = null;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('page3').classList.contains('active')) {
+        resizeCanvas();
+      }
+    });
+
+    /* -----------------------------------------
+       7. Page 4: Rapid Kiss Burst Button -> Screen Shake -> Video Reveal
+    ----------------------------------------- */
+    const TARGET_PRESSES = 12;
+    let pressCount = 0;
+    let page4Unlocked = false;
+
+    const btnPress = document.getElementById('btn-press');
+    const progressBar = document.getElementById('press-progress-bar');
+    const countLabel = document.getElementById('press-count-label');
+    const page4El = document.getElementById('page4');
+    const pressStage = document.getElementById('page4-press-stage');
+    const surpriseVideo = document.getElementById('surprise-video');
+    const page5Controls = document.getElementById('page5-controls');
+
+    // Highlight subtle replay button once the video finishes playing
+    surpriseVideo.addEventListener('ended', () => {
+      page5Controls.classList.add('ended');
+    });
+
+    function spawnKissBurst(originX, originY, count) {
+      const emojis = ['😘', '💋'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'kiss-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const size = 24 + Math.random() * 26;
+        el.style.fontSize = `${size}px`;
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        document.body.appendChild(el);
+
+        // Random burst angle & velocity for natural arc physics
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 110 + Math.random() * 220;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed - (60 + Math.random() * 110); // upward lift
+        const rot = (Math.random() - 0.5) * 90;
+        const duration = 700 + Math.random() * 450;
+
+        el.animate([
+          {
+            transform: `translate(-50%, -50%) scale(0.4) rotate(0deg)`,
+            opacity: 1
+          },
+          {
+            transform: `translate(calc(-50% + ${dx * 0.65}px), calc(-50% + ${dy * 0.65}px)) scale(1.25) rotate(${rot * 0.6}deg)`,
+            opacity: 1,
+            offset: 0.45
+          },
+          {
+            transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 130}px)) scale(0.85) rotate(${rot}deg)`,
+            opacity: 0
+          }
+        ], {
+          duration: duration,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        }).onfinish = () => el.remove();
+      }
+    }
+
+    function triggerMassiveKissExplosion() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      // Fire 4 overlapping bursts across the viewport
+      spawnKissBurst(vw * 0.5, vh * 0.5, 28);
+      setTimeout(() => spawnKissBurst(vw * 0.25, vh * 0.4, 18), 120);
+      setTimeout(() => spawnKissBurst(vw * 0.75, vh * 0.4, 18), 220);
+      setTimeout(() => spawnKissBurst(vw * 0.5, vh * 0.65, 20), 340);
+    }
+
+    function handleKissPress(e) {
+      if (e) e.preventDefault();
+      if (page4Unlocked) return;
+
+      pressCount++;
+      const ratio = Math.min(1, pressCount / TARGET_PRESSES);
+      progressBar.style.width = `${ratio * 100}%`;
+      countLabel.textContent = `${pressCount} / ${TARGET_PRESSES}`;
+
+      // Dynamic kiss burst from the center of the button (8 to 14 emojis per press)
+      const rect = btnPress.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const burstCount = 8 + Math.floor(Math.random() * 7);
+      spawnKissBurst(centerX, centerY, burstCount);
+
+      // Make button glow brighter as it fills up
+      btnPress.style.filter = `brightness(${1 + ratio * 0.35})`;
+
+      // Bouncy scale-pop on button
+      btnPress.classList.remove('press-pop');
+      void btnPress.offsetWidth;
+      btnPress.classList.add('press-pop');
+
+      // Tiny micro-shake on page container
+      page4El.classList.remove('micro-shake');
+      void page4El.offsetWidth;
+      page4El.classList.add('micro-shake');
+
+      // Check completion
+      if (pressCount >= TARGET_PRESSES) {
+        page4Unlocked = true;
+
+        // Big screen shake + massive kiss explosion!
+        page4El.classList.remove('micro-shake');
+        void page4El.offsetWidth;
+        page4El.classList.add('screen-shake');
+        triggerMassiveKissExplosion();
+
+        // Fade out the Press button & meter smoothly
+        pressStage.style.opacity = '0';
+        pressStage.style.transform = 'scale(0.8)';
+        pressStage.style.pointerEvents = 'none';
+
+        // Trigger video playback right inside user gesture for unmuted autoplay support
+        surpriseVideo.currentTime = 0;
+        page5Controls.classList.remove('ended');
+        const playPromise = surpriseVideo.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // If browser blocks autoplay with sound, tap anywhere on video to play
+            surpriseVideo.setAttribute('controls', 'true');
+          });
+        }
+
+        // Immediately after the screen shake (0.85s), transition smoothly to full-screen Page 5
+        setTimeout(() => {
+          showPage('page5');
+          surpriseVideo.play().catch(() => {});
+        }, 850);
+      }
+    }
+
+    // Smooth rapid tapping on both desktop & mobile without double-tap zoom
+    btnPress.addEventListener('click', handleKissPress);
+    btnPress.addEventListener('touchstart', handleKissPress, { passive: false });
+
+    function resetPage4State() {
+      pressCount = 0;
+      page4Unlocked = false;
+      progressBar.style.width = '0%';
+      countLabel.textContent = `0 / ${TARGET_PRESSES}`;
+      btnPress.style.filter = '';
+      btnPress.classList.remove('press-pop');
+      page4El.classList.remove('screen-shake', 'micro-shake');
+
+      pressStage.classList.remove('hidden');
+      pressStage.style.opacity = '1';
+      pressStage.style.transform = 'scale(1)';
+      pressStage.style.pointerEvents = 'auto';
+
+      page5Controls.classList.remove('ended');
+      surpriseVideo.removeAttribute('controls');
+      surpriseVideo.pause();
+      surpriseVideo.currentTime = 0;
+    }
+
+    function replayKisses() {
+      resetPage4State();
+      showPage('page4');
+      resumeBgMusic();
+    }
+
+    /* -----------------------------------------
+       8. Background Music Autoplay & Toggle Button
+    ----------------------------------------- */
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    let userPausedMusic = false;
+    let musicStarted = false;
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicToggle.classList.add('playing');
+        musicLabel.textContent = 'Pause';
+      } else {
+        musicToggle.classList.remove('playing');
+        musicLabel.textContent = 'Play';
+      }
+    }
+
+    function tryPlayMusic() {
+      if (!bgMusic || userPausedMusic) return;
+      bgMusic.volume = 0.55;
+      const promise = bgMusic.play();
+      if (promise !== undefined) {
+        promise.then(() => {
+          musicStarted = true;
+          updateMusicUI(true);
+        }).catch(() => {
+          // Browser blocked autoplay until first user tap/click
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    function pauseBgMusicForVideo() {
+      if (bgMusic && !bgMusic.paused) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    }
+
+    function resumeBgMusic() {
+      if (bgMusic && !userPausedMusic) {
+        tryPlayMusic();
+      }
+    }
+
+    // Attempt autoplay immediately on load
+    window.addEventListener('DOMContentLoaded', tryPlayMusic);
+    window.addEventListener('load', tryPlayMusic);
+    if (bgMusic) {
+      bgMusic.addEventListener('canplaythrough', tryPlayMusic, { once: true });
+    }
+
+    // Fallback: start music on the very first tap/click/key anywhere on the site
+    const startOnFirstInteraction = () => {
+      if (!musicStarted && !userPausedMusic) {
+        tryPlayMusic();
+      }
+      if (musicStarted) {
+        document.removeEventListener('click', startOnFirstInteraction);
+        document.removeEventListener('touchstart', startOnFirstInteraction);
+        document.removeEventListener('pointerdown', startOnFirstInteraction);
+        document.removeEventListener('keydown', startOnFirstInteraction);
+      }
+    };
+    document.addEventListener('click', startOnFirstInteraction);
+    document.addEventListener('touchstart', startOnFirstInteraction, { passive: true });
+    document.addEventListener('pointerdown', startOnFirstInteraction, { passive: true });
+    document.addEventListener('keydown', startOnFirstInteraction);
+
+    // Manual Play / Pause button click
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userPausedMusic = false;
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          updateMusicUI(true);
+        }).catch(() => {});
+      } else {
+        userPausedMusic = true;
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
+  </script>
+</body>
+</html>
