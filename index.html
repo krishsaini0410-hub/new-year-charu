@@ -150,6 +150,59 @@
     }
 
     /* ==============================
+       PAGE N (Between 2 & 3): Sweet Note & Photos
+    ============================== */
+    #page-n {
+      background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #ffedd5 100%);
+      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s ease;
+    }
+
+    /* Staggered smooth reveal for Page N Note & Photos */
+    .pagen-note-col,
+    .pagen-photos-col {
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #page-n.stagger-init .pagen-note-col {
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+    }
+
+    #page-n.stagger-init .pagen-photos-col {
+      opacity: 0;
+      transform: translateX(36px) scale(0.95);
+    }
+
+    .sweet-note-calligraphy {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      line-height: 1.55;
+    }
+
+    .pagen-card {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(219, 39, 119, 0.16);
+    }
+
+    .photo-polaroid-sm {
+      background: #ffffff;
+      padding: 8px 8px 18px 8px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(157, 23, 77, 0.18), 0 3px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-polaroid-sm:hover {
+      transform: rotate(0deg) scale(1.04) !important;
+      z-index: 10;
+    }
+
+    /* ==============================
        Cute Buttons & Runaway Logic
     ============================== */
     .btn-primary-pink {
@@ -642,7 +695,7 @@
         <div class="flex items-center justify-center gap-4 flex-wrap">
           <button
             type="button"
-            onclick="goToPage3()"
+            onclick="goToPageN()"
             class="btn-primary-blue px-6 py-3 rounded-full text-base sm:text-lg font-semibold cursor-pointer"
           >
             kya bol raha tha
@@ -654,6 +707,56 @@
           >
             met bol
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PAGE N: Sweet Note & 2 Couple Photos (Between Page 2 & 3)
+  ========================================================== -->
+  <section id="page-n" class="page px-4 py-6 overflow-y-auto">
+    <div id="pagen-floaters" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <div class="pagen-card relative z-10 w-full max-w-5xl rounded-3xl p-5 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center my-auto">
+      <!-- Left: Sweet Note -->
+      <div class="pagen-note-col flex flex-col items-center md:items-start text-center md:text-left">
+        <span class="inline-block bg-pink-100 text-pink-600 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-4 shadow-sm">
+          For My Favorite Person 💌
+        </span>
+        <p class="sweet-note-calligraphy text-purple-950 text-2xl sm:text-[26px] md:text-[28px] mb-6">
+          Happy New Year Chaur jii ❤️ 🥰 Pichhle saal ki meri sabse favorite memory sirf aap ho. 💕 Thank you for being my peace, and the best part of my every day. 🌸 2027 mein bas yahi wish hai ki aap hamesha khush raho, aap khush tho mai khush, aur hum dono hamesha saath rahein. 🤞💖 No matter what happens this year, mera haath hamesha tumhare haath mein rahega. 🤝💞 I love you cutiee! 😘✨
+        </p>
+        <button
+          type="button"
+          onclick="goToPage3()"
+          class="btn-primary-pink px-7 py-3 rounded-full text-base sm:text-lg font-semibold cursor-pointer"
+        >
+          Aage chalein? ✨
+        </button>
+      </div>
+
+      <!-- Right: 2 Photo Slots adjusted to landscape & portrait aspect ratios -->
+      <div class="pagen-photos-col flex flex-col sm:flex-row md:flex-col lg:flex-row items-center justify-center gap-4 sm:gap-5">
+        <!-- Landscape selfie (WhatsApp Image 2.jpeg) -->
+        <div class="photo-polaroid-sm w-56 sm:w-52 md:w-56" style="transform: rotate(-3deg);">
+          <img
+            src="WhatsApp Image 2.jpeg"
+            alt="Cute Couple Selfie"
+            class="w-full aspect-[4/3] object-cover object-center rounded-lg"
+            onerror="this.src='https://placehold.co/400x300/fce7f3/9d174d?text=Photo+1';"
+          />
+        </div>
+
+        <!-- Portrait mirror selfie (WhatsApp Image 1.jpeg) -->
+        <div class="photo-polaroid-sm w-44 sm:w-40 md:w-44" style="transform: rotate(3deg);">
+          <img
+            src="WhatsApp Image 1.jpeg"
+            alt="Mirror Selfie Together"
+            class="w-full aspect-[3/4] object-cover object-top rounded-lg"
+            onerror="this.src='https://placehold.co/300x400/f3e8ff/6b21a8?text=Photo+2';"
+          />
         </div>
       </div>
     </div>
@@ -803,6 +906,7 @@
 
     populateFloaters('page1-floaters', ['💖', '💗', '💕', '✨', '🌸', '💜'], 22);
     populateFloaters('page2-floaters', ['✨', '⭐', '🌟', '💛', '🩵', '🌼'], 20);
+    populateFloaters('pagen-floaters', ['❤️', '💖', '✨', '🌸', '💕'], 18);
     populateFloaters('page4-floaters', ['😘', '💋', '💖', '💕', '✨', '💗'], 20);
     /* -----------------------------------------
        2. Runaway Unclickable Buttons (Desktop + Mobile)
@@ -934,6 +1038,31 @@
       stopMagicCanvas();
       resetPage4State();
       showPage('page4');
+    }
+
+    function goToPageN() {
+      const page2 = document.getElementById('page2');
+      const pageN = document.getElementById('page-n');
+
+      // Step 1: Smoothly fade, scale & blur out Page 2
+      page2.classList.add('page-exit-left');
+
+      setTimeout(() => {
+        page2.classList.remove('active', 'page-exit-left');
+
+        // Step 2: Prepare Page N with staggered entrance
+        pageN.classList.add('page-enter-init', 'stagger-init', 'active');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            pageN.classList.remove('page-enter-init');
+            // Step 3: Gently reveal the sweet note and photos
+            setTimeout(() => {
+              pageN.classList.remove('stagger-init');
+            }, 220);
+          });
+        });
+      }, 650);
     }
 
     /* -----------------------------------------
