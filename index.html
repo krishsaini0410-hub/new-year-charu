@@ -442,6 +442,58 @@
       z-index: 1;
     }
 
+    /* Cute Pilot Flying a Little Plane Above the Text on Page 3 */
+    #plane-track {
+      position: absolute;
+      top: 16%;
+      left: 0;
+      width: 100%;
+      height: 90px;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .cute-plane-wrapper {
+      position: absolute;
+      top: 12px;
+      left: -240px;
+      display: flex;
+      align-items: center;
+      animation: flyAcross 11s linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(255, 215, 100, 0.45));
+    }
+
+    @keyframes flyAcross {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(100vw + 420px));
+      }
+    }
+
+    /* Gentle bobbing motion while flying straight */
+    .cute-plane-svg {
+      animation: planeBob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes planeBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    /* Soft spinning propeller */
+    .plane-propeller {
+      transform-origin: 102px 38px;
+      animation: propSpin 0.14s linear infinite;
+    }
+
+    @keyframes propSpin {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.18); }
+    }
+
     /* ==============================
        PAGE 4: Placeholder Theme
     ============================== */
@@ -779,6 +831,49 @@
   ========================================================== -->
   <section id="page3" class="page px-4 py-8 text-center">
     <canvas id="magic-canvas"></canvas>
+
+    <!-- Cute Little Man Driving a Plane Straight Above the Text -->
+    <div id="plane-track" aria-hidden="true">
+      <div class="cute-plane-wrapper">
+        <!-- Trailing dashed smoke puffs -->
+        <div class="flex items-center gap-2 mr-1 opacity-75">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-100/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-pink-100/80"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-white/85"></span>
+        </div>
+
+        <!-- Inline SVG: Cute smiling pilot in a little plane -->
+        <svg class="cute-plane-svg w-28 sm:w-32 h-auto" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tail fin -->
+          <path d="M16 36 L8 18 L22 18 L28 36 Z" fill="#ff7eb3" stroke="#fff" stroke-width="1.5"/>
+          <!-- Plane body (fuselage) -->
+          <path d="M18 34 Q42 26 98 30 Q105 38 98 46 Q42 52 18 42 Z" fill="#ffd54f" stroke="#fff" stroke-width="1.5"/>
+          <!-- Cute pink stripe -->
+          <path d="M22 38 Q55 41 97 38" stroke="#ff6b9d" stroke-width="3" stroke-linecap="round"/>
+          <!-- Top wing -->
+          <rect x="44" y="14" width="32" height="6" rx="3" fill="#ff80ab" stroke="#fff" stroke-width="1.2"/>
+          <!-- Wing struts -->
+          <line x1="52" y1="20" x2="52" y2="31" stroke="#fff" stroke-width="2"/>
+          <line x1="68" y1="20" x2="68" y2="31" stroke="#fff" stroke-width="2"/>
+          <!-- Cute Pilot Head inside cockpit -->
+          <circle cx="48" cy="26" r="7.5" fill="#ffe0bd" stroke="#5d4037" stroke-width="1"/>
+          <!-- Pilot cap & goggles -->
+          <path d="M40.5 25 Q48 16 55.5 25 Z" fill="#6d4c41"/>
+          <circle cx="45.5" cy="24.5" r="2.2" fill="#81d4fa" stroke="#fff" stroke-width="1"/>
+          <circle cx="51" cy="24.5" r="2.2" fill="#81d4fa" stroke="#fff" stroke-width="1"/>
+          <!-- Happy smile -->
+          <path d="M46.5 29 Q48.5 31 51 29" stroke="#5d4037" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <!-- Floating little scarf -->
+          <path d="M41 30 Q34 26 28 31" stroke="#ff4081" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <!-- Bottom landing wheel -->
+          <line x1="62" y1="47" x2="62" y2="55" stroke="#fff" stroke-width="2"/>
+          <circle cx="62" cy="57" r="4.5" fill="#2e294e" stroke="#ffd54f" stroke-width="1.5"/>
+          <!-- Spinning nose propeller -->
+          <circle cx="102" cy="38" r="3" fill="#ff4081"/>
+          <ellipse class="plane-propeller" cx="102" cy="38" rx="2" ry="15" fill="#fffde7" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
 
     <div class="relative z-10 flex flex-col items-center justify-center max-w-4xl mx-auto">
       <p
@@ -1178,13 +1273,16 @@
     }
 
     /* -----------------------------------------
-       6. Page 3 Twinkling Stars, Bokeh & Sparkles Canvas
+       6. Page 3 Twinkling Stars, Bokeh, Fireworks & Sparkles Canvas
     ----------------------------------------- */
     let canvasAnimId = null;
     const canvas = document.getElementById('magic-canvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
     let stars = [];
     let sparkles = [];
+    let rockets = [];
+    let fireworkParticles = [];
+    let fireworkTimer = 0;
 
     function resizeCanvas() {
       if (!canvas) return;
@@ -1192,11 +1290,46 @@
       canvas.height = window.innerHeight;
     }
 
+    function launchRocket() {
+      if (!canvas) return;
+      const colors = ['#ffe082', '#ff80ab', '#80d8ff', '#b388ff', '#ffd54f', '#ffffff', '#ff9e80'];
+      rockets.push({
+        x: canvas.width * (0.12 + Math.random() * 0.76),
+        y: canvas.height + 10,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -(6.5 + Math.random() * 3.2),
+        targetY: canvas.height * (0.14 + Math.random() * 0.34),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        trail: []
+      });
+    }
+
+    function explodeRocket(x, y, color) {
+      const count = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.6 + Math.random() * 3.8;
+        fireworkParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.5 + Math.random() * 2.2,
+          color,
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.014
+        });
+      }
+    }
+
     function initParticles() {
       if (!canvas) return;
       resizeCanvas();
       stars = [];
       sparkles = [];
+      rockets = [];
+      fireworkParticles = [];
+      fireworkTimer = 20;
 
       // Twinkling night sky stars
       for (let i = 0; i < 95; i++) {
@@ -1258,6 +1391,72 @@
         ctx.globalAlpha = p.alpha;
         ctx.shadowColor = p.color;
         ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Launch new fireworks rockets periodically
+      fireworkTimer--;
+      if (fireworkTimer <= 0) {
+        launchRocket();
+        fireworkTimer = 42 + Math.floor(Math.random() * 48);
+      }
+
+      // Update & draw ascending rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+
+        // Draw rocket glowing tail
+        ctx.save();
+        for (let t = 0; t < r.trail.length; t++) {
+          const pt = r.trail[t];
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.5 + (t / r.trail.length) * 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.globalAlpha = (t + 1) / r.trail.length * 0.7;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+
+        // Burst when reaching target height
+        if (r.y <= r.targetY) {
+          explodeRocket(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & draw firework burst particles
+      for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+        const fp = fireworkParticles[i];
+        fp.x += fp.vx;
+        fp.y += fp.vy;
+        fp.vy += 0.045; // soft gravity
+        fp.vx *= 0.985;
+        fp.alpha -= fp.decay;
+
+        if (fp.alpha <= 0) {
+          fireworkParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, fp.r, 0, Math.PI * 2);
+        ctx.fillStyle = fp.color;
+        ctx.globalAlpha = fp.alpha;
+        ctx.shadowColor = fp.color;
+        ctx.shadowBlur = 10;
         ctx.fill();
         ctx.restore();
       }
